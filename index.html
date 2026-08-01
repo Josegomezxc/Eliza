@@ -27,12 +27,15 @@
     align-items: center;
     z-index: 3000;
     color: #ff99cc;
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 700;
     cursor: pointer;
     transition: opacity 1s ease;
     text-shadow: 0 0 15px #ff3399;
     flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
   }
   #start-screen.hidden {
     opacity: 0;
@@ -41,10 +44,11 @@
   .pulse-text {
     animation: pulse 1.5s infinite alternate;
     letter-spacing: 0.5px;
+    word-break: break-word;
   }
   @keyframes pulse {
     0% { transform: scale(1); opacity: 0.8; }
-    100% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1.06); opacity: 1; }
   }
   .start-heart {
     margin-top: 18px;
@@ -56,6 +60,14 @@
     50% { transform: scale(1.18); }
   }
   @media (max-width: 480px) {
+    #start-screen {
+      font-size: 1.25rem;
+      padding: 0 16px;
+    }
+    .pulse-text {
+      max-width: 90%;
+      line-height: 1.3;
+    }
     .start-heart { font-size: 2.6rem; margin-top: 12px; }
   }
 
@@ -227,10 +239,6 @@
 
 <canvas id="c"></canvas>
 
-<!-- ============ MÚSICA ============
-     Reemplaza "music/tu-cancion.mp3" por la ruta o URL de tu canción.
-     Puede ser un archivo local en una carpeta "music/" junto a este HTML,
-     o un enlace directo a un mp3 alojado en algún servicio. -->
 <audio id="audio" loop preload="auto" src="audio/cancion.mp3"></audio>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.148.0/build/three.min.js"></script>
@@ -283,7 +291,6 @@ let rotY = 0;
 const loader = new THREE.TextureLoader();
 loader.setCrossOrigin('anonymous');
 
-// Fondo de nebulosa remoto (opcional): si falla, se queda el fondo negro.
 loader.load('https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/cube/MilkyWay/dark-s_px.jpg',
   (tex) => { scene.background = tex; },
   undefined,
@@ -471,7 +478,6 @@ ring1.rotation.x = ring2.rotation.x = Math.PI/2;
 scene.add(ring1); scene.add(ring2);
 
 // ================= Frases =================
-// Cambia estas frases por las tuyas
 const WORDS = [];
 const baseWords = [
   'Feliz día 💗',
@@ -519,16 +525,13 @@ document.fonts.ready.then(() => {
 });
 
 // ================= Fotos flotantes =================
-// Reemplaza estas rutas por las de tus propias fotos.
-// Crea una carpeta "photos/" junto a este HTML y pon ahí tus imágenes,
-// o usa enlaces directos a imágenes alojadas en algún servicio.
 const PHOTO_PATHS = [
   'img/foto1.png',
   'img/foto2.png',
   'img/foto3.png'
 ];
 
-const PHOTO_REPEAT = isMobile ? 30 : 55;
+const PHOTO_REPEAT = isMobile ? 55 : 88;
 const PHOTO_INSTANCES = [];
 for (let rep = 0; rep < PHOTO_REPEAT; rep++) { PHOTO_INSTANCES.push(...PHOTO_PATHS); }
 
@@ -583,7 +586,7 @@ PHOTO_INSTANCES.forEach((path) => {
   );
 });
 
-// ================= Controles de cámara: arrastre suave con inercia =================
+// ================= Controles de cámara =================
 let isPointerDown = false;
 let isDragging = false;
 let startX = 0, startY = 0;
